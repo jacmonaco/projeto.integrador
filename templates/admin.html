@@ -1,1 +1,67 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Login Administrativo</title><style>body{font-family:Arial,sans-serif;background:#f0f4f8;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}.box{background:#fff;padding:30px;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.1);width:340px}h2{color:#1a4b84;text-align:center}input,button{width:100%;padding:10px;margin-top:12px;box-sizing:border-box;border-radius:5px}button{background:#1a4b84;color:#fff;border:none;font-size:16px;cursor:pointer}.err{background:#ffebee;color:#c62828;padding:10px;border-radius:5px;text-align:center}</style></head><body><div class="box"><h2>Acesso Restrito</h2>{% with messages = get_flashed_messages() %}{% if messages %}{% for msg in messages %}<div class="err">{{ msg }}</div>{% endfor %}{% endif %}{% endwith %}<form method="POST"><input type="password" name="password" placeholder="Senha (12345)" required><button type="submit">Entrar</button></form><p style="text-align:center"><a href="{{ url_for('index') }}">Voltar</a></p></div></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login Administrativo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0
+        }
+
+        .box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .1);
+            width: 340px
+        }
+
+        h2 {
+            color: #1a4b84;
+            text-align: center
+        }
+
+        input,
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 12px;
+            box-sizing: border-box;
+            border-radius: 5px
+        }
+
+        button {
+            background: #1a4b84;
+            color: #fff;
+            border: none;
+            font-size: 16px;
+            cursor: pointer
+        }
+
+        .err {
+            background: #ffebee;
+            color: #c62828;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h2>Acesso Restrito</h2>{% with messages = get_flashed_messages() %}{% if messages %}{% for msg in messages %}
+        <div class="err">{{ msg }}</div>{% endfor %}{% endif %}{% endwith %}<form method="POST"><input type="password"
+                name="password" placeholder="Senha (12345)" required><button type="submit">Entrar</button></form>
+        <p style="text-align:center"><a href="{{ url_for('index') }}">Voltar</a></p>
+    </div>
+</body>
+
+</html>

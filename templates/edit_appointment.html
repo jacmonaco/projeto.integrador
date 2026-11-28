@@ -1,1 +1,63 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Editar Agendamento</title><style>body{font-family:Arial,sans-serif;background:#f0f4f8;padding:20px}.container{max-width:520px;margin:30px auto;background:#fff;padding:30px;border-radius:8px}label{display:block;margin-top:12px;font-weight:bold}input,select,button{width:100%;padding:10px;margin-top:5px;box-sizing:border-box}button{background:#1a4b84;color:#fff;border:none;margin-top:20px;cursor:pointer}</style></head><body><div class="container"><h1>Editar Agendamento</h1><form method="POST"><label>Nome:</label><input type="text" name="name" value="{{ appointment.name }}" required><label>Telefone:</label><input type="text" name="contact_number" value="{{ appointment.contact_number }}" required><label>E-mail:</label><input type="email" name="email" value="{{ appointment.email }}" required><label>Imóvel:</label><select name="property" required>{% for prop in properties %}<option value="{{ prop }}" {% if prop == appointment.property_choice %}selected{% endif %}>{{ prop }}</option>{% endfor %}</select><label>Data:</label><input type="date" name="date" min="{{ today }}" value="{{ appointment.date }}" required><label>Horário:</label><select name="time" required>{% for t in time_options %}<option value="{{ t }}" {% if t == appointment.time %}selected{% endif %}>{{ t }}</option>{% endfor %}</select><button type="submit">Salvar</button></form><p><a href="{{ url_for('appointments') }}">Cancelar</a></p></div></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Agendamento</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            padding: 20px
+        }
+
+        .container {
+            max-width: 520px;
+            margin: 30px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold
+        }
+
+        input,
+        select,
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box
+        }
+
+        button {
+            background: #1a4b84;
+            color: #fff;
+            border: none;
+            margin-top: 20px;
+            cursor: pointer
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Editar Agendamento</h1>
+        <form method="POST"><label>Nome:</label><input type="text" name="name" value="{{ appointment.name }}"
+                required><label>Telefone:</label><input type="text" name="contact_number"
+                value="{{ appointment.contact_number }}" required><label>E-mail:</label><input type="email" name="email"
+                value="{{ appointment.email }}" required><label>Imóvel:</label><select name="property" required>{% for
+                prop in properties %}<option value="{{ prop }}" {% if prop==appointment.property_choice %}selected{%
+                    endif %}>{{ prop }}</option>{% endfor %}</select><label>Data:</label><input type="date" name="date"
+                min="{{ today }}" value="{{ appointment.date }}" required><label>Horário:</label><select name="time"
+                required>{% for t in time_options %}<option value="{{ t }}" {% if t==appointment.time %}selected{% endif
+                    %}>{{ t }}</option>{% endfor %}</select><button type="submit">Salvar</button></form>
+        <p><a href="{{ url_for('appointments') }}">Cancelar</a></p>
+    </div>
+</body>
+
+</html>
