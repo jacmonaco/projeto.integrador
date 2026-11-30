@@ -42,16 +42,14 @@
 
             <label for="work_model">Modelo de Trabalho:</label>
             <select id="work_model" name="work_model" required>
-                {% for model in work_models %}
-                    <option value="{{ model }}" {% if model == lead.work_model %}selected{% endif %}>{{ model }}</option>
-                {% endfor %}
+                <option value="CLT" {% if lead.work_model == 'CLT' %}selected{% endif %}>CLT</option>
+                <option value="PJ" {% if lead.work_model == 'PJ' %}selected{% endif %}>PJ</option>
             </select>
 
             <label for="has_fgts">Possui FGTS?</label>
             <select id="has_fgts" name="has_fgts" required>
-                {% for opt in fgts_options %}
-                    <option value="{{ opt }}" {% if opt == lead.has_fgts %}selected{% endif %}>{{ opt }}</option>
-                {% endfor %}
+                <option value="Sim" {% if lead.has_fgts == 'Sim' %}selected{% endif %}>Sim</option>
+                <option value="Não" {% if lead.has_fgts == 'Não' %}selected{% endif %}>Não</option>
             </select>
 
             <button type="submit">Salvar Alterações</button>

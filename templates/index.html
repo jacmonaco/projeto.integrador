@@ -44,17 +44,15 @@
             <label for="work_model">Modelo de Trabalho:</label>
             <select id="work_model" name="work_model" required>
                 <option value="">-- Selecione (PJ ou CLT) --</option>
-                {% for model in work_models %}
-                    <option value="{{ model }}">{{ model }}</option>
-                {% endfor %}
+                <option value="CLT">CLT</option>
+                <option value="PJ">PJ</option>
             </select>
 
             <label for="has_fgts">Possui FGTS?</label>
             <select id="has_fgts" name="has_fgts" required>
                 <option value="">-- Selecione --</option>
-                {% for opt in fgts_options %}
-                    <option value="{{ opt }}">{{ opt }}</option>
-                {% endfor %}
+                <option value="Sim">Sim</option>
+                <option value="Não">Não</option>
             </select>
 
             <button type="submit">Enviar Cadastro</button>
