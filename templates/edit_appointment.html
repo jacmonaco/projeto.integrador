@@ -1,63 +1,63 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
-    <title>Editar Agendamento</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Cadastro</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f0f4f8;
-            padding: 20px
-        }
-
-        .container {
-            max-width: 520px;
-            margin: 30px auto;
-            background: #fff;
-            padding: 30px;
-            border-radius: 8px
-        }
-
-        label {
-            display: block;
-            margin-top: 12px;
-            font-weight: bold
-        }
-
-        input,
-        select,
-        button {
-            width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            box-sizing: border-box
-        }
-
-        button {
-            background: #1a4b84;
-            color: #fff;
-            border: none;
-            margin-top: 20px;
-            cursor: pointer
-        }
+        body { font-family: Arial, sans-serif; background-color: #f0f4f8; padding: 20px; }
+        .container { max-width: 520px; margin: 30px auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #1a4b84; text-align: center; font-size: 22px; }
+        label { display: block; margin-top: 15px; font-weight: bold; color: #1a4b84; }
+        input, select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background-color: #1a4b84; color: #fff; border: none; border-radius: 5px; font-size: 16px; margin-top: 20px; cursor: pointer; }
+        .back { display: block; text-align: center; margin-top: 15px; color: #555; text-decoration: none; }
+        .flash { padding: 10px; background: #ffebee; color: #c62828; border-radius: 5px; margin-bottom: 15px; }
     </style>
 </head>
-
 <body>
     <div class="container">
-        <h1>Editar Agendamento</h1>
-        <form method="POST"><label>Nome:</label><input type="text" name="name" value="{{ appointment.name }}"
-                required><label>Telefone:</label><input type="text" name="contact_number"
-                value="{{ appointment.contact_number }}" required><label>E-mail:</label><input type="email" name="email"
-                value="{{ appointment.email }}" required><label>Imóvel:</label><select name="property" required>{% for
-                prop in properties %}<option value="{{ prop }}" {% if prop==appointment.property_choice %}selected{%
-                    endif %}>{{ prop }}</option>{% endfor %}</select><label>Data:</label><input type="date" name="date"
-                min="{{ today }}" value="{{ appointment.date }}" required><label>Horário:</label><select name="time"
-                required>{% for t in time_options %}<option value="{{ t }}" {% if t==appointment.time %}selected{% endif
-                    %}>{{ t }}</option>{% endfor %}</select><button type="submit">Salvar</button></form>
-        <p><a href="{{ url_for('appointments') }}">Cancelar</a></p>
+        <h1>Editar Cadastro #{{ lead.id }}</h1>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for msg in messages %}
+                    <div class="flash">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <label for="name">Nome Completo:</label>
+            <input type="text" id="name" name="name" value="{{ lead.name }}" required>
+
+            <label for="contact_number">Telefone / WhatsApp:</label>
+            <input type="text" id="contact_number" name="contact_number" value="{{ lead.contact_number }}" required>
+
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" value="{{ lead.email }}" required>
+
+            <label for="income">Renda Mensal (R$):</label>
+            <input type="text" id="income" name="income" value="{{ lead.income }}" required>
+
+            <label for="work_model">Modelo de Trabalho:</label>
+            <select id="work_model" name="work_model" required>
+                {% for model in work_models %}
+                    <option value="{{ model }}" {% if model == lead.work_model %}selected{% endif %}>{{ model }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="has_fgts">Possui FGTS?</label>
+            <select id="has_fgts" name="has_fgts" required>
+                {% for opt in fgts_options %}
+                    <option value="{{ opt }}" {% if opt == lead.has_fgts %}selected{% endif %}>{{ opt }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Salvar Alterações</button>
+        </form>
+
+        <a href="{{ url_for('appointments') }}" class="back">← Cancelar e voltar</a>
     </div>
 </body>
-
 </html>

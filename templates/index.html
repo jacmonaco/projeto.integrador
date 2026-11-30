@@ -1,87 +1,66 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agendamento de Visitas</title>
+    <title>Cadastro de Interesse</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f0f4f8;
-            padding: 20px
-        }
-
-        .container {
-            max-width: 520px;
-            margin: 30px auto;
-            background: #fff;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, .1)
-        }
-
-        h1 {
-            color: #1a4b84;
-            text-align: center
-        }
-
-        label {
-            display: block;
-            margin-top: 15px;
-            font-weight: bold;
-            color: #1a4b84
-        }
-
-        input,
-        select {
-            width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            box-sizing: border-box
-        }
-
-        button {
-            width: 100%;
-            padding: 12px;
-            background: #1a4b84;
-            color: #fff;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            font-weight: bold;
-            margin-top: 25px;
-            cursor: pointer
-        }
-
-        .admin-link {
-            display: block;
-            text-align: center;
-            margin-top: 20px;
-            color: #555;
-            text-decoration: none
-        }
+        body { font-family: Arial, sans-serif; background-color: #f0f4f8; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 520px; margin: 30px auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #1a4b84; text-align: center; margin-bottom: 20px; font-size: 24px; }
+        label { display: block; margin-top: 15px; font-weight: bold; color: #1a4b84; }
+        input, select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-size: 14px; }
+        button { width: 100%; padding: 12px; background-color: #1a4b84; color: #fff; border: none; border-radius: 5px; font-size: 16px; font-weight: bold; margin-top: 25px; cursor: pointer; }
+        button:hover { background-color: #133863; }
+        .admin-link { display: block; text-align: center; margin-top: 20px; color: #555; text-decoration: none; font-size: 14px; }
+        .flash { padding: 12px; background: #e8f5e9; color: #2e7d32; border-radius: 5px; margin-bottom: 15px; text-align: center; font-weight: bold; }
     </style>
 </head>
-
 <body>
     <div class="container">
-        <h1>Agende sua Visita</h1>
-        <form action="{{ url_for('submit') }}" method="POST"><label>Nome Completo:</label><input type="text" name="name"
-                required><label>Telefone / WhatsApp:</label><input type="text" name="contact_number"
-                required><label>E-mail:</label><input type="email" name="email"
-                required><label>Empreendimento:</label><select name="property" required>
-                <option value="">-- Selecione --</option>{% for prop in properties %}<option value="{{ prop }}">{{ prop
-                    }}</option>{% endfor %}
-            </select><label>Data:</label><input type="date" name="date" min="{{ today }}"
-                required><label>Horário:</label><select name="time" required>
-                <option value="">-- Selecione --</option>{% for t in time_options %}<option value="{{ t }}">{{ t }}
-                </option>{% endfor %}
-            </select><button type="submit">Confirmar Agendamento</button></form><a href="{{ url_for('admin') }}"
-            class="admin-link">Área do Administrador</a>
+        <h1>Faça seu Cadastro</h1>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for msg in messages %}
+                    <div class="flash">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('submit') }}" method="POST">
+            <label for="name">Nome Completo:</label>
+            <input type="text" id="name" name="name" placeholder="Digite seu nome completo" required>
+
+            <label for="contact_number">Telefone / WhatsApp:</label>
+            <input type="text" id="contact_number" name="contact_number" placeholder="(11) 99999-9999" required>
+
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>
+
+            <label for="income">Renda Mensal (R$):</label>
+            <input type="text" id="income" name="income" placeholder="Ex: R$ 4.500,00" required>
+
+            <label for="work_model">Modelo de Trabalho:</label>
+            <select id="work_model" name="work_model" required>
+                <option value="">-- Selecione (PJ ou CLT) --</option>
+                {% for model in work_models %}
+                    <option value="{{ model }}">{{ model }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="has_fgts">Possui FGTS?</label>
+            <select id="has_fgts" name="has_fgts" required>
+                <option value="">-- Selecione --</option>
+                {% for opt in fgts_options %}
+                    <option value="{{ opt }}">{{ opt }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Enviar Cadastro</button>
+        </form>
+
+        <a href="{{ url_for('admin') }}" class="admin-link">Área do Administrador</a>
     </div>
 </body>
-
 </html>
